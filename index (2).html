@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuần của Uyên</title>
+<meta name="claude:search" content="Thời khoá biểu tuần: lịch học trên lớp và giờ tự học theo từng ngày, đánh dấu việc đã làm, tự điền giờ, thêm việc. Giao diện lưới tuần, weekly study planner.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#1b2a4a;--mute:#5d6b85;--line:#d5deee;--lop:#ffe25a;--zh:#ffd3cd;--en:#cfe6ff;--data:#cdf0dc;--on:#e6dbff;--tap:#ffe3bd;--khac:#e7ebf2;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101828;--card:#182338;--ink:#e8eefb;--mute:#9fadc8;--line:#2d3b57;--lop:#6b5a00;--zh:#6e2f29;--en:#1d4570;--data:#1d5339;--on:#44347a;--tap:#6b451a;--khac:#2c3750;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101828;--card:#182338;--ink:#e8eefb;--mute:#9fadc8;--line:#2d3b57;--lop:#6b5a00;--zh:#6e2f29;--en:#1d4570;--data:#1d5339;--on:#44347a;--tap:#6b451a;--khac:#2c3750;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;padding:20px 14px}
+h1{font-size:30px;font-weight:800;margin:0}p{color:var(--mute);margin:4px 0 14px}
+#bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}#fill{height:100%;background:var(--ink);width:0}
+#week{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+section.today{border:3px solid var(--ink)}h2{margin:0 0 8px;font-size:17px}
+.i{display:flex;gap:7px;padding:7px;border-radius:6px;margin-bottom:5px}.i b{display:block;font-size:12px}
+.i span{flex:1}.done span{text-decoration:line-through;opacity:.55}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.x{border:0;background:none;padding:0 4px}.add{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+body{background:radial-gradient(circle at 0 0,#ff8fb133,transparent 45%),radial-gradient(circle at 100% 10%,#5ec8ff33,transparent 45%),var(--bg)}
+h1{font-size:36px}#bar{height:16px;border-radius:9px}#fill{background:linear-gradient(90deg,#ff6f91,#ffc75f,#4fd1a5,#5ea8ff);transition:width .4s}
+section{border-radius:18px;border-top:8px solid var(--c);padding:12px}section.today{border:3px solid var(--c);border-top-width:8px}h2{font-size:20px}
+.i{border-radius:12px;align-items:center}.i span{min-width:0}.h{display:block;width:100%;border:0;border-bottom:1px dashed var(--mute);border-radius:0;background:transparent;padding:0;font-size:12px;font-weight:600}
+input[type=checkbox]{width:18px;height:18px;accent-color:#e84a7a}#a{background:#d93d6e;color:#fff;border:0;font-weight:600}
+</style></head><body>
+<h1>✨ Tuần của Uyên</h1>
+<p id="sum"></p><div id="bar"><div id="fill"></div></div>
+<div id="qt" style="margin-top:14px;padding:14px 18px;background:var(--on);border-radius:18px"><div id="qw" style="font-weight:800;margin-bottom:6px"></div><div id="qd"></div><div id="qs" style="margin-top:10px;font-weight:600"></div></div>
+<script>
+(()=>{const D=["“Hành trình ngàn dặm bắt đầu từ một bước chân.” (Lão Tử)","“Học mà không nghĩ thì mờ mịt, nghĩ mà không học thì nguy.” (Khổng Tử)","“Làm tốt hơn nói hay.” (Benjamin Franklin)","“Không điều lớn lao nào hình thành trong chốc lát.” (Epictetus)","“Bắt đầu là đã xong một nửa.” (Horace)","“Không tích từng bước chân thì không thể đi ngàn dặm.” (Tuân Tử)","“Biết mà học không bằng thích mà học, thích không bằng vui mà học.” (Khổng Tử)"],W=["“Đường đi khó, không khó vì ngăn sông cách núi mà khó vì lòng người ngại núi e sông.” (Nguyễn Bá Học)","“Không biết mình đến bến nào thì chẳng ngọn gió nào là thuận.” (Seneca)","“Đừng bàn mãi người tốt là thế nào, hãy là người như thế.” (Marcus Aurelius)","“Ôn điều cũ để biết điều mới.” (Khổng Tử)","“Trong khi ta trì hoãn, cuộc đời trôi qua.” (Seneca)"];
+const show=()=>{const t=new Date(),n=Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
+document.getElementById("qw").textContent="Tuần này: "+W[Math.floor((n+3)/7)%W.length];document.getElementById("qd").textContent="Hôm nay: "+D[n%D.length]};
+show();document.getElementById("qs").textContent="Tự nhủ: "+["Mình làm được, từng bước một.","Hôm nay mình đã cố gắng, và điều đó đáng ghi nhận.","Mình không cần hoàn hảo để tiến bộ.","Mình đi theo nhịp của mình, không cần so với ai.","Chưa giỏi thì mình luyện thêm.","Mệt thì nghỉ, rồi mình lại tiếp tục.","Mình tự hào vì vẫn đang kiên trì."][new Date().getDay()];document.addEventListener("visibilitychange",show)})();
+</script>
+<div id="week"></div>
+<div class="add">
+<select id="d" aria-label="Ngày"></select><input id="t" placeholder="Giờ, ví dụ 20:00–20:30" aria-label="Giờ"><input id="n" placeholder="Việc cần làm" aria-label="Việc"><select id="k" aria-label="Loại"></select><button id="a">Thêm việc</button><button id="r">Bỏ hết dấu tích</button>
+</div>
+<p>Bấm vào “Điền giờ” để tự ghi giờ. Bấm ô vuông khi làm xong.</p>
+<script>
+const days=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ nhật"],kinds={lop:"Trên lớp",zh:"Tiếng Trung",en:"Tiếng Anh",data:"Excel, Python, Power BI",on:"Ôn GPA",tap:"Giờ riêng",hp:"Việc riêng",gs:"Dạy gia sư",khac:"Sách, nghỉ"};
+const P=["","Giờ riêng","tap"],Z=["","Tiếng Trung","zh"],D=["","Excel, Python, Power BI","data"],G=["","Ôn bài nâng GPA","on"],E=["","Đọc báo, nói tiếng Anh","en"],S=["","Đọc sách","khac"],L=(t,n)=>[t,n,"lop"];
+const base=[[P,Z,D,G,E,S],[P,Z,L("13:00–18:30","Nguyên lý Kế toán 2 · A2-207"),E,S],[P,D,L("13:00–15:40","Thẩm định dự án · A2-405"),G,Z,S],[P,Z,L("13:00–15:40","Ngân hàng thương mại · A2-304"),L("15:50–18:30","Quản trị tài chính · A2-305"),E,S],[P,L("09:30–11:30","Cờ vua · A2-203"),G,D,S],[P,G,D,E,S],[P,Z,["","Nghỉ ngơi","khac"],["","Lên kế hoạch tuần","khac"]]];
+let items=base.flatMap((l,d)=>l.map(([t,n,k],i)=>({id:d+"-"+i,d,t,n,k,v:false})));
+try{const s=JSON.parse(localStorage.getItem("tkb2"));if(Array.isArray(s))items=s}catch(e){}
+
+const IC={lop:"🏫",zh:"🐼",en:"🗣️",data:"📊",on:"🎯",tap:"⭐",hp:"📖",gs:"👩‍🏫",khac:"📚"},DE=["🌱","🚀","🌈","⭐","🎉","🍀","☀️"];
+const $=id=>document.getElementById(id),el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+days.forEach((x,i)=>$("d").add(new Option(x,i)));for(const k in kinds)$("k").add(new Option(kinds[k],k));
+function draw(){
+function ngay(d){const t=new Date();t.setDate(t.getDate()-(t.getDay()+6)%7+d);return t.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})}
+$("week").replaceChildren(...days.map((name,d)=>{const s=el("section");if((new Date().getDay()+6)%7===d)s.className="today";s.style.setProperty("--c",["#e27396","#ea9a6c","#d9a93f","#6aae8b","#5a9fc9","#7f86d6","#a878c4"][d]);s.append(el("h2",name+", "+ngay(d)));
+items.filter(x=>x.d===d).sort((a,b)=>a.t.localeCompare(b.t)).forEach(x=>{const r=el("div");r.className="i"+(x.v?" done":"");r.style.background=`var(--${x.k})`;
+const c=el("input");c.type="checkbox";c.checked=x.v;c.setAttribute("aria-label","Đã xong "+x.n);c.onchange=()=>{x.v=c.checked;save()};
+const m=el("span");const h=el("input");h.className="h";h.value=x.t;h.placeholder="⏰ Điền giờ";h.setAttribute("aria-label","Giờ "+x.n);h.onchange=()=>{x.t=h.value;save()};m.append(h,x.n);const b=el("button","×");b.className="x";b.setAttribute("aria-label","Xoá "+x.n);b.onclick=()=>{items=items.filter(y=>y!==x);save()};
+r.append(c,m,b);s.append(r)});return s}));
+const n=items.filter(x=>x.v).length;$("sum").textContent=`Hôm nay ${new Date().toLocaleDateString("vi-VN")}. Đã xong ${n}/${items.length} việc.`;$("fill").style.width=(items.length?n/items.length*100:0)+"%"}
+function save(){try{localStorage.setItem("tkb2",JSON.stringify(items))}catch(e){}draw()}
+$("a").onclick=()=>{if(!$("n").value.trim())return $("n").focus();items.push({id:Date.now(),d:+$("d").value,t:$("t").value,n:$("n").value,k:$("k").value,v:false});$("n").value="";save()};
+$("r").onclick=()=>{items.forEach(x=>x.v=false);save()};
+draw();
+</script>
+<style>:root{--gs:#ffd0ee}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--gs:#6a2a55}}:root[data-theme=dark]{--gs:#6a2a55}:root{--hp:#fff0b3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hp:#5c5320}}:root[data-theme=dark]{--hp:#5c5320}.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:18px}.row{display:flex;gap:6px;align-items:center;margin-bottom:6px}.row input[type=text],.row input:not([type]){flex:1;min-width:0}.row b{width:62px;font-size:12px}meter{flex:1;height:14px}</style>
+<h2 style="margin-top:22px">📈 Báo cáo tuần</h2>
+<div class="rep"><section style="--c:#4fd1a5"><h2>Tiến độ theo loại</h2><div id="st"></div></section><section style="--c:#ffc75f"><h2>🎯 Mục tiêu tuần</h2><div id="go"></div></section><section style="--c:#ff6f91"><h2>💗 Tâm trạng và bài học</h2><div id="mo"></div></section></div>
+<p><button id="nw">Bắt đầu tuần mới</button></p>
+<div id="hs"></div>
+<script>
+let R;const fresh=()=>({g:Array.from({length:5},()=>({t:"",v:false})),m:Array.from({length:7},()=>({m:"",l:""}))});
+try{R=JSON.parse(localStorage.getItem("tkbR"))}catch(e){}R=R||fresh();
+const keep=()=>{try{localStorage.setItem("tkbR",JSON.stringify(R))}catch(e){}};
+function stats(){$("st").replaceChildren(...Object.keys(kinds).map(k=>{const a=items.filter(x=>x.k===k),n=a.filter(x=>x.v).length,r=el("div");r.className="row";const m=el("meter");m.max=a.length||1;m.value=n;r.append(el("span",kinds[k]),m,el("span",n+"/"+a.length));return r}))}
+function report(){
+$("go").replaceChildren(...R.g.map((g,i)=>{const r=el("div");r.className="row";const c=el("input");c.type="checkbox";c.checked=g.v;c.setAttribute("aria-label","Đạt mục tiêu "+(i+1));c.onchange=()=>{g.v=c.checked;keep()};const t=el("input");t.value=g.t;t.placeholder="Mục tiêu "+(i+1);t.oninput=()=>{g.t=t.value;keep()};r.append(c,t);return r}));
+$("mo").replaceChildren(...R.m.map((d,i)=>{const r=el("div");r.className="row";const s=el("select");["–","😄","🙂","😐","😔","😫"].forEach(o=>s.add(new Option(o,o)));s.value=d.m||"–";s.setAttribute("aria-label","Tâm trạng "+days[i]);s.onchange=()=>{d.m=s.value;keep()};const t=el("input");t.value=d.l;t.placeholder="Bài học hôm nay";t.setAttribute("aria-label","Bài học "+days[i]);t.oninput=()=>{d.l=t.value;keep()};r.append(el("b",days[i]),s,t);return r}))}
+const base_draw=draw;draw=()=>{base_draw();stats()};
+let armed=false;$("nw").onclick=()=>{if(!armed){armed=true;$("nw").textContent="Bấm lần nữa để xoá báo cáo và dấu tích";return}armed=false;$("nw").textContent="Bắt đầu tuần mới";luu();R=fresh();keep();report();items.forEach(x=>x.v=false);save()};
+report();stats();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+</script>
+<style>#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:720px}#cal>*{min-height:130px;padding:6px;text-align:left;vertical-align:top;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;font-size:12px;display:flex;flex-direction:column;justify-content:flex-start}#cal>i{min-height:0;font-style:normal;font-weight:800;text-align:center}#cal .now{border:3px solid #d93d6e}#cal .sel{background:var(--en)}#cal b{display:block;font-size:13px}#note{width:100%;min-height:110px;resize:vertical}</style>
+<section style="--c:#8b6cf0;margin-top:18px"><h2>🗓️ Lịch tổng thể</h2><div class="row"><button id="pv" aria-label="Tháng trước">‹</button><h2 id="mt" style="flex:1;text-align:center;margin:0"></h2><button id="nx" aria-label="Tháng sau">›</button></div><div style="overflow-x:auto"><div id="cal"></div></div><p id="sl"></p><textarea id="note" aria-label="Ghi chú cho ngày đang chọn" placeholder="Deadline, lịch thi, sự kiện…"></textarea></section>
+<script>
+let C={};try{C=JSON.parse(localStorage.getItem("tkbCal"))||{}}catch(e){}
+let cur=new Date();cur.setDate(1);let pick=new Date();
+function month(){const y=cur.getFullYear(),m=cur.getMonth(),key=d=>d.toLocaleDateString("vi-VN");
+$("mt").textContent=`Tháng ${m+1}/${y}`;const cells=["T2","T3","T4","T5","T6","T7","CN"].map(x=>el("i",x));
+for(let i=0;i<(cur.getDay()+6)%7;i++)cells.push(el("span"));
+for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=new Date(y,m,n),k=key(d),b=el("button");b.append(el("b",n),C[k]||"");
+b.className=(k===key(new Date())?"now ":"")+(k===key(pick)?"sel":"");b.onclick=()=>{pick=d;month();$("note").focus()};cells.push(b)}
+$("cal").replaceChildren(...cells);$("sl").textContent="Ghi chú ngày "+key(pick);$("note").value=C[key(pick)]||""}
+$("note").oninput=()=>{const k=pick.toLocaleDateString("vi-VN");C[k]=$("note").value;try{localStorage.setItem("tkbCal",JSON.stringify(C))}catch(e){}const c=$("cal").querySelector(".sel");if(c)c.replaceChildren(c.firstChild,C[k])};
+$("pv").onclick=()=>{cur.setMonth(cur.getMonth()-1);month()};$("nx").onclick=()=>{cur.setMonth(cur.getMonth()+1);month()};
+month();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7fc;--card:#fff;--ink:#3b2c59;--mute:#776a92;--line:#ebe3f3;--lop:#fff0b8;--zh:#ffe0da;--en:#dcecfb;--data:#daf2e6;--on:#ebe2fb;--tap:#ffe9d2;--hp:#fbf3cf;--gs:#fbdfee;--khac:#eeecf4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#19142a;--card:#241d39;--ink:#f1ebfb;--mute:#b4a9cc;--line:#3a3055;--lop:#5e5018;--zh:#613432;--en:#24456a;--data:#22503f;--on:#43356d;--tap:#62431f;--hp:#534a1e;--gs:#5f2c4c;--khac:#342f47}}
+:root[data-theme=dark]{--bg:#19142a;--card:#241d39;--ink:#f1ebfb;--mute:#b4a9cc;--line:#3a3055;--lop:#5e5018;--zh:#613432;--en:#24456a;--data:#22503f;--on:#43356d;--tap:#62431f;--hp:#534a1e;--gs:#5f2c4c;--khac:#342f47}
+body{max-width:1280px;margin:auto;background:var(--bg);padding:20px 16px 40px}
+h1,h2{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.25}
+body>h1{background:linear-gradient(115deg,#8a5fb8,#c9628f 55%,#d9825f);color:#fff;border-radius:24px 24px 0 0;padding:26px 24px 4px;font-size:40px}
+#sum{background:linear-gradient(115deg,#8a5fb8,#c9628f 55%,#d9825f);color:#fff;margin:0;padding:0 24px 22px;border-radius:0 0 24px 24px}
+#bar{margin-top:14px;height:12px}#fill{background:linear-gradient(90deg,#8a5fb8,#e27396,#ea9a6c)}
+section{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;box-shadow:0 6px 18px #6b4a9a14}
+section>h2{color:var(--ink)}section.today{border:2px solid var(--c);border-top-width:6px;box-shadow:0 8px 24px #6b4a9a33}
+.i{border-radius:14px;padding:9px}button,select,input,textarea{border-radius:12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line)}
+input.h{border:0;border-bottom:1px dashed var(--mute);border-radius:0;background:transparent}textarea{padding:10px}
+.x{border:0;background:none}#a{background:#8a5fb8;color:#fff;border:0}input[type=checkbox]{accent-color:#8a5fb8}
+#cal>button{border-radius:14px}#cal .now{border:2px solid #c9628f}#cal .sel{background:var(--on)}
+</style><script>
+let H=[];try{H=JSON.parse(localStorage.getItem("tkbH"))||[]}catch(e){}
+function luu(){const ok=items.filter(x=>x.v).length;
+if(!ok&&!R.g.some(g=>g.t)&&!R.m.some(d=>d.m&&d.m!=="–"||d.l))return;
+H.unshift({ngay:new Date().toLocaleDateString("vi-VN"),ok,tong:items.length,g:R.g,m:R.m});try{localStorage.setItem("tkbH",JSON.stringify(H))}catch(e){}ls()}
+function ls(){$("hs").replaceChildren(el("h2","Lịch sử các tuần"),...(H.length?H.map(w=>{const d=el("details"),line=t=>d.append(el("div",t));d.append(el("summary",`Lưu ngày ${w.ngay}: xong ${w.ok}/${w.tong} việc`));
+w.g.filter(g=>g.t).forEach(g=>line((g.v?"✅ ":"⬜ ")+g.t));
+w.m.forEach((x,i)=>{const m=x.m&&x.m!=="–"?x.m:"";if(m||x.l)line(`${days[i]}: ${m} ${x.l}`)});return d}):[el("p","Chưa có tuần nào được lưu.")]))}
+ls();
+</script></body></html>
